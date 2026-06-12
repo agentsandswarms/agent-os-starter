@@ -1,0 +1,126 @@
+{
+  "priorities": [
+    {
+      "id": "venue-onboarding-revamp",
+      "title": "Venue onboarding revamp",
+      "priority": "P0 Critical",
+      "status": "In progress",
+      "deadline": "This month",
+      "why": "New venues take three weeks from signed contract to first forecast. Two churned during onboarding last quarter; the funnel leaks where we should be stickiest.",
+      "nextAction": "Walk one real venue through the draft self-serve flow with Riley; log every step that needs a human.",
+      "stakeholders": ["Ana", "Riley", "Dev"],
+      "jira": [
+        { "key": "SKY-141", "url": "https://example.com/tracker/SKY-141" },
+        { "key": "SKY-138", "url": "https://example.com/tracker/SKY-138" }
+      ],
+      "resources": [
+        { "label": "Onboarding funnel doc", "url": "https://example.com/docs/onboarding-funnel" }
+      ],
+      "notes": "",
+      "archived": false
+    },
+    {
+      "id": "forecast-accuracy-audit",
+      "title": "Forecast accuracy audit — hail alerts",
+      "priority": "P1 High",
+      "status": "In progress",
+      "deadline": "Next sprint",
+      "why": "Three venues reported hail-alert false positives in May. Accuracy is the product; one more bad month and the renewal conversations get hard.",
+      "nextAction": "Dev pulls the May alert log; compare against ground-truth weather data and bucket the misses.",
+      "stakeholders": ["Dev", "Ana"],
+      "jira": [
+        { "key": "SKY-152", "url": "https://example.com/tracker/SKY-152" }
+      ],
+      "resources": [],
+      "notes": "",
+      "archived": false
+    },
+    {
+      "id": "self-serve-reporting",
+      "title": "Self-serve reporting for venue ops",
+      "priority": "P1 High",
+      "status": "Not started",
+      "deadline": "TBD",
+      "why": "CS builds the same monthly risk report by hand for eleven venues. The data exists; the surface doesn't. Frees Riley's team and becomes a sales demo.",
+      "nextAction": "One-pager for Jordan: scope, what we cut, what it replaces.",
+      "stakeholders": ["Ana", "Riley", "Jordan"],
+      "jira": [
+        { "key": "SKY-129", "url": "https://example.com/tracker/SKY-129" }
+      ],
+      "resources": [
+        { "label": "Sample manual report", "url": "https://example.com/docs/monthly-risk-report" }
+      ],
+      "notes": "",
+      "archived": false
+    },
+    {
+      "id": "pricing-page-refresh",
+      "title": "Pricing page refresh — usage-based tiers",
+      "priority": "P2 Normal",
+      "status": "Waiting",
+      "deadline": "After pricing test",
+      "why": "The usage-based pricing test on the two smallest tiers is running. The public page shouldn't change until the test reads out.",
+      "nextAction": "Waiting on the first billing cycle; Sam has draft layouts ready.",
+      "stakeholders": ["Jordan", "Sam"],
+      "jira": [],
+      "resources": [
+        { "label": "Draft layouts", "url": "https://example.com/design/pricing-drafts" }
+      ],
+      "notes": "",
+      "archived": false
+    },
+    {
+      "id": "conference-talk",
+      "title": "Venue-tech conference talk proposal",
+      "priority": "P3 Watch",
+      "status": "Not started",
+      "deadline": "CFP closes next month",
+      "why": "Speaking slot puts Acme Sky in front of two hundred venue operators. Low effort, real pipeline upside.",
+      "nextAction": "Pick the angle: the hail-season case study or the forecast-accuracy story.",
+      "stakeholders": ["Ana"],
+      "jira": [],
+      "resources": [],
+      "notes": "",
+      "archived": false
+    }
+  ],
+  "misc": [
+    {
+      "id": "renewal-call-prep",
+      "title": "Prep the Lakeside Pavilion renewal call",
+      "status": "Not started",
+      "source": "Riley",
+      "next": "Pull their season's alert history; Riley wants one slide.",
+      "links": [],
+      "done": false,
+      "doneAt": null
+    },
+    {
+      "id": "sky-149-verify",
+      "title": "Verify the wind-threshold fix in SKY-149",
+      "status": "Waiting",
+      "source": "Dev",
+      "next": "Dev says it shipped; confirm against last weekend's gusts before closing.",
+      "links": [{ "label": "SKY-149", "url": "https://example.com/tracker/SKY-149" }],
+      "done": false,
+      "doneAt": null
+    },
+    {
+      "id": "api-access-asks",
+      "title": "Decide what to do with the API-access asks",
+      "status": "Not started",
+      "source": "Inbox",
+      "next": "Two venues asked. Signal or noise? Park a note in the tracker either way.",
+      "links": [],
+      "done": false,
+      "doneAt": null
+    }
+  ],
+  "order": [
+    "venue-onboarding-revamp",
+    "forecast-accuracy-audit",
+    "self-serve-reporting",
+    "pricing-page-refresh",
+    "conference-talk"
+  ]
+}

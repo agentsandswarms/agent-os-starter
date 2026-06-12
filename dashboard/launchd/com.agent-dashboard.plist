@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  TEMPLATE — fill in before installing:
+    __NODE__  the absolute path to your node binary (`node -e 'console.log(process.execPath)'`
+              — launchd does not inherit your shell PATH, and version-manager shims won't work)
+    __REPO__  the absolute path to this repo
+
+  Install:
+    cp dashboard/launchd/com.agent-dashboard.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.agent-dashboard.plist
+
+  macOS privacy trap: if __REPO__ lives under ~/Documents (or ~/Desktop / ~/Downloads),
+  launchd background items cannot read it — node will hang opening server.js and the
+  dashboard never serves. One-time fix: System Settings > Privacy & Security >
+  Full Disk Access > add the node binary, then:
+    launchctl kickstart -k gui/$(id -u)/com.agent-dashboard
+  Until then, start the server manually: node dashboard/server.js
+-->
+<dict>
+  <key>Label</key>
+  <string>com.agent-dashboard</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__NODE__</string>
+    <string>__REPO__/dashboard/server.js</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/agent-dashboard.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/agent-dashboard.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,64 @@
+{
+  "generatedAt": null,
+  "jira": {
+    "generatedAt": null,
+    "issues": {}
+  },
+  "inbound": {
+    "slack": {
+      "generatedAt": null,
+      "count": null,
+      "detail": "Not wired yet — connect a chat source and run dashboard/REFRESH.md.",
+      "items": []
+    },
+    "gmail": {
+      "generatedAt": null,
+      "count": null,
+      "detail": "Not wired yet — connect an email source and run dashboard/REFRESH.md.",
+      "items": []
+    },
+    "calendar": {
+      "generatedAt": null,
+      "count": null,
+      "detail": "Not wired yet — connect a calendar source to populate the strip above.",
+      "items": []
+    }
+  },
+  "attentionItems": [
+    {
+      "type": "follow_up",
+      "priority": "P1 High",
+      "title": "Hail-alert false positives — venues are watching",
+      "source": "tracker",
+      "due": "Next sprint",
+      "summary": "Three venues reported false positives in May. Dev is pulling the alert log; the audit (SKY-152) decides whether this is a model fix or a threshold fix.",
+      "nextAction": "Get the May log comparison from Dev; decide the bucket before the renewal calls start."
+    },
+    {
+      "type": "inbound",
+      "priority": "P2 Normal",
+      "title": "Two venues asked about API access",
+      "source": "inbox",
+      "due": "This week",
+      "summary": "Both asks came through CS within a week. Could be coincidence; could be the start of an integration story.",
+      "nextAction": "Ask Riley which venues and what they actually want to build."
+    }
+  ],
+  "calendarDays": [
+    {
+      "label": "Today",
+      "date": "—",
+      "events": [{ "time": "—", "title": "Connect a calendar source to populate", "prep": false }]
+    },
+    {
+      "label": "Next",
+      "date": "—",
+      "events": [{ "time": "—", "title": "The refresh runbook fills these three days", "prep": false }]
+    },
+    {
+      "label": "Next",
+      "date": "—",
+      "events": [{ "time": "—", "title": "See dashboard/REFRESH.md", "prep": false }]
+    }
+  ]
+}

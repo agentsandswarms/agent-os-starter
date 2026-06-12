@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div id="server-banner" class="server-banner" hidden>
+      <strong>Dashboard server isn't running.</strong>
+      Start it with <code>node server.js</code> from the dashboard folder
+      (or <code>launchctl kickstart -k gui/$UID/com.agent-dashboard</code>), then reload
+      <a href="http://127.0.0.1:7140/">http://127.0.0.1:7140</a>.
+    </div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Agent Dashboard</h1>
+        </div>
+        <nav class="tabs" aria-label="Dashboard tabs">
+          <button class="tab active" type="button" data-tab="home">Home</button>
+          <button class="tab" type="button" data-tab="pm">Priorities</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" class="view active" aria-labelledby="home-title">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Next 3 business days</p>
+              <h2 id="home-title">Attention queue</h2>
+            </div>
+            <p class="summary" id="home-summary"></p>
+          </div>
+
+          <section class="calendar-strip" aria-label="Calendar snapshot" id="calendar-strip"></section>
+
+          <div class="dashboard-grid">
+            <section class="panel panel-wide">
+              <div class="panel-heading">
+                <h3>Needs Attention</h3>
+                <span id="attention-count" class="count-pill"></span>
+              </div>
+              <div class="attention-list" id="attention-list"></div>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-heading">
+                <h3>Inbound</h3>
+              </div>
+              <div class="metric-stack" id="inbound-summary"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="pm" class="view" aria-labelledby="pm-title">
+          <div class="view-heading">
+            <div>
+              <h2 id="pm-title">Product Priorities</h2>
+            </div>
+            <p class="summary">Sorted by priority level first. Drag tiles to tune the working order.</p>
+          </div>
+
+          <div class="priority-toolbar">
+            <span id="priority-count" class="count-pill"></span>
+            <span id="pm-freshness"></span>
+            <form id="add-priority-form" class="add-form">
+              <input name="title" type="text" placeholder="New priority title" required>
+              <select name="priority">
+                <option>P0 Critical</option>
+                <option selected>P1 High</option>
+                <option>P2 Normal</option>
+                <option>P3 Watch</option>
+              </select>
+              <button type="submit">Add</button>
+            </form>
+          </div>
+
+          <section class="priority-list" id="priority-list" aria-label="PM priorities"></section>
+
+          <details class="archived-panel">
+            <summary>Archived <span id="archived-count" class="count-pill"></span></summary>
+            <section id="archived-list" class="archived-list"></section>
+          </details>
+
+          <section class="panel misc-panel" aria-labelledby="misc-title">
+            <div class="panel-heading">
+              <h3 id="misc-title">Miscellaneous</h3>
+              <span id="misc-count" class="count-pill"></span>
+            </div>
+            <p class="card-meta">Small tasks that landed in your lap — not big enough to be priorities, too real to lose.</p>
+            <form id="add-misc-form" class="add-form">
+              <input name="title" type="text" placeholder="New small task" required>
+              <button type="submit">Add</button>
+            </form>
+            <div class="misc-list" id="misc-list"></div>
+            <details class="misc-done-panel">
+              <summary>Done <span id="misc-done-count" class="count-pill"></span></summary>
+              <div id="misc-done-list" class="misc-list"></div>
+            </details>
+          </section>
+        </section>
+
+        </section>
+
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./order.js"></script>
+    <script src="./store.js"></script>
+    <script src="./merge.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
